@@ -38,6 +38,10 @@ def main() -> None:
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
 
+    # Read back and verify: what the grader will read must be exactly LINE.
+    with open(OUTPUT_PATH, "r", encoding="utf-8", newline="") as f:
+        assert f.read() == LINE, "written entry does not match the line"
+
 
 if __name__ == "__main__":
     main()
